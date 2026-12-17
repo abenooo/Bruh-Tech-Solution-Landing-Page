@@ -273,6 +273,10 @@ export const translations = {
       },
       questions: ["Which branch grew fastest?", "Compare Q1 and Q2 deposits", "Who is behind on repayments?"],
     },
+    zoomCarousel: {
+      eyebrow: "( Cooperative Ecosystem )",
+      title: "Every digital channel, connected on one platform.",
+    },
     serviceDetail: {
       backToModules: "All modules",
       moduleLabel: "Module",
@@ -673,6 +677,10 @@ export const translations = {
         c6_cardDesc: "ስብሰባዎችን፣ የጥሬ ገንዘብ መጠን እና የቅርንጫፍ ዕድገትን በአንድ ጠቅታ ይተንትኑ።",
       },
       questions: ["የትኛው ቅርንጫፍ በፍጥነት አደገ?", "የሩብ 1 እና 2 ቁጠባዎችን አወዳድር", "የብድር ክፍያ ያዘገዩት እነማን ናቸው?"],
+    },
+    zoomCarousel: {
+      eyebrow: "( የዲጂታል ሥነ-ምህዳር )",
+      title: "ሁሉም ዲጂታል መስመሮች በአንድ መድረክ የተገናኙ።",
     },
     serviceDetail: {
       backToModules: "ሁሉም ሞጁሎች",
@@ -1075,6 +1083,10 @@ export const translations = {
       },
       questions: ["Dameen kam saffisaan guddise?", "Qusannoo Q1 fi Q2 walbira qabaa", "Kaffaltii liqii kan harkifate eenyu?"],
     },
+    zoomCarousel: {
+      eyebrow: "( Sirna Walqabsiisaa Dijitaalaa )",
+      title: "Kanaalonni dijitaalaa hundi waltajjii tokkorratti walqunnamaniiru.",
+    },
     serviceDetail: {
       backToModules: "Moojuloota hunda",
       moduleLabel: "Moojulii",
@@ -1476,6 +1488,10 @@ export const translations = {
       },
       questions: ["Laankee baa si xawli ah u kortay?", "Is barbar dhig dhigaalka Q1 iyo Q2", "Ayaa dib uga dhacay bixinta deynta?"],
     },
+    zoomCarousel: {
+      eyebrow: "( Nidaamka Dijitaalka Iskaashatada )",
+      title: "Dhammaan kanaalada dijitaalka ah oo ku xiran hal madal.",
+    },
     serviceDetail: {
       backToModules: "Dhammaan qaybaha",
       moduleLabel: "Qaybta",
@@ -1876,6 +1892,10 @@ export const translations = {
         c6_cardDesc: "ምእካብ ዕዳ፣ ዕቑር ገንዘብን ዕብየት ጨንፈርን ብሓደ ጠውቂ መርምሩ።",
       },
       questions: ["ኣየናይ ጨንፈር ብቕልጡፍ ዓብዩ?", "ናይ ሩብ 1ን 2ን ቁጠባታት ኣወዳድር", "ናይ ልቓሕ ክፍሊት ዘደንጎዩ መን እዮም?"],
+    },
+    zoomCarousel: {
+      eyebrow: "( ዲጂታላዊ ሥርዓት ማሕበር )",
+      title: "ኩሎም ዲጂታላዊ መስመራት ኣብ ሓደ መድረኽ ተራኺቦም።",
     },
     serviceDetail: {
       backToModules: "ኩሎም ሞጁላት",

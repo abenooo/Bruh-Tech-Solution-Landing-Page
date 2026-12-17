@@ -5,6 +5,7 @@ import { MercuryHero } from "@/components/mercury-hero";
 import { MoneyAll } from "@/components/money-all";
 import { AppShots } from "@/components/app-shots";
 import { TeamTiles } from "@/components/data-sections";
+import { ZoomCarousel } from "@/components/zoom-carousel";
 import { TeamsTabs } from "@/components/teams-tabs";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { TeamSection } from "@/components/team-section";
@@ -45,6 +46,9 @@ export default function Home() {
 
       {/* data sections (Selene-style) */}
       <TeamTiles />
+
+      {/* Zoom-style digital channels carousel */}
+      <ZoomCarousel />
 
       {/* audience tabs (Nexura-style) */}
       <TeamsTabs />
