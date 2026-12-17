@@ -154,8 +154,8 @@ export function Products() {
     >
       <Reveal as="div" className="pr-head container">
         <div className="eyebrow">{t.products.eyebrow}</div>
-        <h2 className="display">{t.products.title}</h2>
-        <p>{t.products.subhead}</p>
+        <h2 className="display section-title">{t.products.title}</h2>
+        <p className="section-subhead">{t.products.subhead}</p>
       </Reveal>
 
       <div className="pr-stage container">

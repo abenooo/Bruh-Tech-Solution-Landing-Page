@@ -25,12 +25,12 @@ export const ProcessTimeline: React.FC = () => {
           <div className="lg:col-span-5 relative">
             <div className="sticky top-24 sm:top-32 z-30 mb-10 lg:mb-0">
               <div className="flex items-center gap-3 mb-6 sm:mb-8">
-                <span className="text-[var(--gold)] font-mono font-semibold tracking-[0.16em] text-xs uppercase">{t.process.tag}</span>
+                <span className="eyebrow">{t.process.tag}</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[var(--cream)] tracking-tight leading-[1.16] mb-4">
+              <h2 className="display section-title mb-4">
                 {t.process.title}
               </h2>
-              <p className="text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-md">
+              <p className="section-subhead">
                 {t.process.subhead}
               </p>
             </div>

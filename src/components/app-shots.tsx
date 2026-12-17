@@ -63,7 +63,7 @@ export function AppShots() {
     <section className="as" id="app">
       <Reveal as="div" className="as-head">
         <div className="eyebrow">( {t.appShots.eyebrow} )</div>
-        <h2 className="display">{t.appShots.title}</h2>
+        <h2 className="display section-title">{t.appShots.title}</h2>
       </Reveal>
       <div
         onMouseEnter={() => { hoverRef.current = true; }}

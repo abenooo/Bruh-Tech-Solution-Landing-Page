@@ -105,13 +105,12 @@ export const TeamSection: React.FC = () => {
       <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}
-        <div className="text-center mb-16 space-y-6">
+        <div className="text-center mb-16 space-y-4">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-10 h-[2px] bg-[var(--gold)]"></span>
-            <span className="text-xs font-mono font-semibold text-[var(--gold)] tracking-[0.16em] uppercase">{t.team.eyebrow}</span>
+            <span className="eyebrow">{t.team.eyebrow}</span>
           </div>
           
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-[var(--cream)] tracking-tight leading-[1.15] max-w-4xl mx-auto">
+          <h2 className="display section-title max-w-4xl mx-auto">
             {t.team.title}
           </h2>
         </div>

@@ -134,14 +134,14 @@ export function Footer() {
             </div>
 
             {/* Location */}
-            <div>
+            {/* <div>
               <h4 className="text-sm font-semibold text-white tracking-wide mb-2.5">
                 {t.footer.locationTitle}
               </h4>
               <p className="text-xs sm:text-sm text-white/60 leading-relaxed max-w-xs">
                 {t.footer.address}
               </p>
-            </div>
+            </div> */}
           </div>
 
           {/* Column 4: Social Icon Buttons */}

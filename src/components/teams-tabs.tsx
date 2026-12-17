@@ -176,8 +176,8 @@ export function TeamsTabs() {
   return (
     <section className="tabs">
       <Reveal as="div" className="tabs-head container">
-        <h2 className="display">{t.teamsTabs.title}</h2>
-        <p>{t.teamsTabs.subhead}</p>
+        <h2 className="display section-title">{t.teamsTabs.title}</h2>
+        <p className="section-subhead">{t.teamsTabs.subhead}</p>
       </Reveal>
       <div className="tabs-body container">
         <nav className="tabs-rail" aria-label="Teams">
