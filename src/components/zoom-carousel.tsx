@@ -1,27 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useMemo, useState } from "react";
+import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { useLanguage } from "@/lib/i18n";
 
 /*
- * ZoomCarousel — 100% faithful clone of Zoom's "Find out what's possible when work connects"
- * hero & 12-card animated marquee carousel:
- * My Notes, ZoomMate, AI Productivity Suite, Phone, Webinars, Bonsai,
- * Rooms, BrightHire, Virtual Agent, Contact Center, workvivo, Meetings.
+ * ZoomCarousel — Bruh Tech SACCO showcase band cloned from Zoom's flagship
+ * marquee carousel ("Find out what's possible when every SACCO connects") and
+ * customized 100% for Bruh Tech Solution's 12 core cooperative modules across all 5 languages.
  */
 
-const ZOOM_MATE_PROMPTS = [
-  "Anything you need to summarize...",
-  "Draft follow-up email with action items",
-  "Turn Q1 notes into a slide deck",
-];
-
-function CarouselTypeLine({ prompts = ZOOM_MATE_PROMPTS }: { prompts?: string[] }) {
+function CarouselTypeLine({ prompts }: { prompts: readonly string[] }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !prompts.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.textContent = prompts[0];
       return;
@@ -29,6 +23,7 @@ function CarouselTypeLine({ prompts = ZOOM_MATE_PROMPTS }: { prompts?: string[] 
     let q = 0;
     let n = 0;
     let hold = 0;
+    el.textContent = "";
     const id = setInterval(() => {
       const full = prompts[q % prompts.length];
       if (n < full.length) {
@@ -43,7 +38,7 @@ function CarouselTypeLine({ prompts = ZOOM_MATE_PROMPTS }: { prompts?: string[] 
     }, 58);
     return () => clearInterval(id);
   }, [prompts]);
-  return <span ref={ref}>{prompts[0]}</span>;
+  return <span ref={ref}>{prompts[0] ?? ""}</span>;
 }
 
 export function ZoomCarousel() {
@@ -59,13 +54,14 @@ export function ZoomCarousel() {
   const [isPaused, setIsPaused] = useState(false);
 
   const z = t.zoomCarousel;
+  const c = z.cards;
 
   const cards = useMemo(
     () => [
       {
-        id: "my-notes",
-        href: "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/",
-        title: "My Notes",
+        id: "audit-notes",
+        href: "/services/audit-compliance",
+        title: c.c1_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M12 20h9" />
@@ -81,25 +77,23 @@ export function ZoomCarousel() {
                   <i style={{ background: "#F59E0B" }} />
                   <i style={{ background: "#22C55E" }} />
                 </span>
-                <span>My Notes</span>
+                <span>{c.c1_title}</span>
               </div>
-              <div className="zc-win-h">Patrick&apos;s Note - 03.21.2026</div>
+              <div className="zc-win-h">{c.c1_header}</div>
               <div className="zc-win-box">
-                <strong>Transcript</strong>
+                <strong>{c.c1_label}</strong>
                 <div className="zc-sp-row">
-                  <span className="zc-sp-pill blue">Speaker 1</span>
+                  <span className="zc-sp-pill blue">{c.c1_role1}</span>
                   <span style={{ color: "#94A3B8", fontFamily: "var(--mono)" }}>02:00:01</span>
                 </div>
-                <p className="zc-win-copy">
-                  Shawna Owen met with company executives Rob and Max to align on the current marketing launch.
-                </p>
+                <p className="zc-win-copy">{c.c1_excerpt}</p>
                 <div className="zc-sp-row">
-                  <span className="zc-sp-pill amber">Speaker 2</span>
+                  <span className="zc-sp-pill amber">{c.c1_role2}</span>
                   <span style={{ color: "#94A3B8", fontFamily: "var(--mono)" }}>02:01:32</span>
                 </div>
               </div>
               <div className="zc-win-cursor">
-                Share budget expectations with Rob
+                {c.c1_cursor}
                 <i className="caret" style={{ background: "#0B5CFF" }} />
               </div>
             </div>
@@ -107,9 +101,9 @@ export function ZoomCarousel() {
         ),
       },
       {
-        id: "zoommate",
-        href: "https://www.zoom.com/en/products/ai-assistant/",
-        title: "ZoomMate",
+        id: "bruh-ai",
+        href: "/services/financial-reporting-analytics",
+        title: c.c2_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
@@ -121,27 +115,27 @@ export function ZoomCarousel() {
             <div className="zc-rep-prompt">
               <div className="zc-rep-input">
                 <span style={{ color: "#0B5CFF", fontWeight: 700 }}>+</span>
-                <CarouselTypeLine />
+                <CarouselTypeLine prompts={c.c2_prompts} />
                 <i className="caret" style={{ background: "#0B5CFF" }} />
               </div>
               <div className="zc-rep-chips">
-                <span className="zc-rep-chip">📅 Drive meeting</span>
-                <span className="zc-rep-chip">✨ Summarize</span>
+                <span className="zc-rep-chip">📊 {c.c2_chip1}</span>
+                <span className="zc-rep-chip">✨ {c.c2_chip2}</span>
               </div>
             </div>
-            <div className="zc-rep-label">Start from a template</div>
+            <div className="zc-rep-label">{c.c2_templateLabel}</div>
             <div className="zc-rep-sheet">
               <span className="zc-rep-badge">📑</span>
-              <h4>Meeting analysis</h4>
-              <p>Analyze and organize research data to uncover insights and turn discussions into action.</p>
+              <h4>{c.c2_cardTitle}</h4>
+              <p>{c.c2_cardDesc}</p>
             </div>
           </div>
         ),
       },
       {
-        id: "ai-productivity-suite",
-        href: "https://www.zoom.com/en/products/ai-productivity-suite/",
-        title: "AI Productivity Suite",
+        id: "accounting-suite",
+        href: "/services/accounting-general-ledger",
+        title: c.c3_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -153,13 +147,13 @@ export function ZoomCarousel() {
         body: (
           <div className="zc-suite-bg" aria-hidden>
             <div className="zc-suite-sheet back">
-              <div style={{ fontSize: 9.5, fontWeight: 700, color: "#1D4ED8" }}>Zoom Slides · Q4 Deck</div>
+              <div style={{ fontSize: 9.5, fontWeight: 700, color: "#1D4ED8" }}>{c.c3_back}</div>
               <div style={{ height: 5, borderRadius: 3, background: "#BFDBFE", width: "78%", marginTop: 6 }} />
               <div style={{ height: 5, borderRadius: 3, background: "#DBEAFE", width: "54%", marginTop: 4 }} />
             </div>
             <div className="zc-suite-sheet front">
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, fontWeight: 700 }}>
-                <span>Zoom Sheets · Revenue</span>
+                <span>{c.c3_front}</span>
                 <span style={{ color: "#16A34A" }}>+24.8%</span>
               </div>
               <div className="zc-suite-bars">
@@ -169,22 +163,20 @@ export function ZoomCarousel() {
                 <i style={{ height: "80%" }} />
                 <i style={{ height: "96%" }} />
               </div>
-              <div style={{ fontSize: 9.5, color: "#475569", lineHeight: 1.4 }}>
-                Auto-draft Docs, Slides, and Sheets from live meeting context.
-              </div>
+              <div style={{ fontSize: 9.5, color: "#475569", lineHeight: 1.4 }}>{c.c3_desc}</div>
               <div className="zc-suite-pill-row">
-                <span className="zc-suite-chip">Docs</span>
-                <span className="zc-suite-chip">Sheets</span>
-                <span className="zc-suite-chip">Slides</span>
+                <span className="zc-suite-chip">{c.c3_tag1}</span>
+                <span className="zc-suite-chip">{c.c3_tag2}</span>
+                <span className="zc-suite-chip">{c.c3_tag3}</span>
               </div>
             </div>
           </div>
         ),
       },
       {
-        id: "phone",
-        href: "https://www.zoom.com/en/products/voip-phone/",
-        title: "Phone",
+        id: "mobile-ussd",
+        href: "/services/payment-integration",
+        title: c.c4_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z" />
@@ -193,13 +185,13 @@ export function ZoomCarousel() {
         body: (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/zoom-carousel/phone.jpg" alt="Zoom Phone" className="zc-photo" loading="lazy" decoding="async" />
+            <img src="/zoom-carousel/phone.jpg" alt={c.c4_title} className="zc-photo" loading="lazy" decoding="async" />
             <div className="zc-phone-pill" aria-hidden>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span className="zc-cc-pulse" />
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#FFFFFF" }}>AI Call Summary</div>
-                  <div style={{ fontSize: 9.5, color: "rgba(255,255,255,0.76)" }}>HD Voice · 04:18</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "#FFFFFF" }}>{c.c4_badge}</div>
+                  <div style={{ fontSize: 9.5, color: "rgba(255,255,255,0.78)" }}>{c.c4_sub}</div>
                 </div>
               </div>
               <div className="zc-wave">
@@ -214,9 +206,9 @@ export function ZoomCarousel() {
         ),
       },
       {
-        id: "webinars",
-        href: "https://www.zoom.com/en/products/webinars/",
-        title: "Webinars",
+        id: "shareholders-agm",
+        href: "/services/share-dividend-management",
+        title: c.c5_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <rect x="2" y="4" width="20" height="14" rx="2" />
@@ -226,23 +218,23 @@ export function ZoomCarousel() {
         body: (
           <div className="zc-webinar-bg" aria-hidden>
             <span className="zc-emoji e3" style={{ top: 72, right: 20 }}>👏</span>
-            <span className="zc-emoji e4" style={{ top: 112, right: 28 }}>❤️</span>
+            <span className="zc-emoji e4" style={{ top: 112, right: 28 }}>🎉</span>
             <div className="zc-webinar-screen">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/service-shots/placeholder-1.jpg" alt="Zoom Webinars" loading="lazy" />
-              <span className="zc-webinar-live">● LIVE · 4.2K</span>
+              <img src="/service-shots/placeholder-1.jpg" alt={c.c5_title} loading="lazy" />
+              <span className="zc-webinar-live">● {c.c5_live}</span>
             </div>
             <div className="zc-webinar-footer">
-              <span>Keynote &amp; Q&amp;A Stage</span>
-              <span style={{ color: "#93C5FD" }}>98% Engaged</span>
+              <span>{c.c5_footerLeft}</span>
+              <span style={{ color: "#93C5FD" }}>{c.c5_footerRight}</span>
             </div>
           </div>
         ),
       },
       {
-        id: "bonsai",
-        href: "https://www.zoom.com/en/products/bonsai/",
-        title: "Bonsai",
+        id: "loan-lifecycle",
+        href: "/services/loan-management",
+        title: c.c6_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M12 2L2 7l10 5 10-5-10-5z" />
@@ -253,34 +245,32 @@ export function ZoomCarousel() {
           <div className="zc-bonsai-bg" aria-hidden>
             <div className="zc-bonsai-card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <strong style={{ fontSize: 11 }}>Client Operations</strong>
-                <span className="zc-bonsai-tag">Active</span>
+                <strong style={{ fontSize: 11 }}>{c.c6_header}</strong>
+                <span className="zc-bonsai-tag">{c.c6_status}</span>
               </div>
               <div className="zc-bonsai-row">
-                <span>Proposal Signed</span>
-                <strong style={{ color: "#0D9488" }}>$24,500</strong>
+                <span>{c.c6_row1L}</span>
+                <strong style={{ color: "#0D9488" }}>{c.c6_row1R}</strong>
               </div>
               <div className="zc-bonsai-row">
-                <span>Retainer Invoice #408</span>
-                <span style={{ color: "#15803D", fontWeight: 600 }}>Paid</span>
+                <span>{c.c6_row2L}</span>
+                <span style={{ color: "#15803D", fontWeight: 600 }}>{c.c6_row2R}</span>
               </div>
               <div className="zc-bonsai-row">
-                <span>Time Tracked</span>
-                <span>32.5 hrs</span>
+                <span>{c.c6_row3L}</span>
+                <span>{c.c6_row3R}</span>
               </div>
             </div>
             <div className="zc-bonsai-card" style={{ background: "rgba(255,255,255,0.92)", padding: "10px 12px" }}>
-              <div style={{ fontSize: 9.5, fontWeight: 600, color: "#0F172A" }}>
-                All-in-one contracts, billing &amp; client workflows
-              </div>
+              <div style={{ fontSize: 9.5, fontWeight: 600, color: "#0F172A" }}>{c.c6_foot}</div>
             </div>
           </div>
         ),
       },
       {
-        id: "rooms",
-        href: "https://www.zoom.com/en/products/meeting-rooms/",
-        title: "Rooms",
+        id: "local-pc-cloud",
+        href: "/services/system-administration",
+        title: c.c7_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
@@ -289,21 +279,21 @@ export function ZoomCarousel() {
         body: (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/zoom-carousel/rooms.jpg" alt="Zoom Rooms" className="zc-photo" loading="lazy" decoding="async" />
+            <img src="/zoom-carousel/rooms.jpg" alt={c.c7_title} className="zc-photo" loading="lazy" decoding="async" />
             <div className="zc-rooms-pill" aria-hidden>
               <div>
-                <div style={{ color: "#FFFFFF" }}>Boardroom East</div>
-                <div style={{ fontSize: 8.5, color: "rgba(255,255,255,0.72)" }}>One-touch wireless ready</div>
+                <div style={{ color: "#FFFFFF" }}>{c.c7_room}</div>
+                <div style={{ fontSize: 8.5, color: "rgba(255,255,255,0.75)" }}>{c.c7_sub}</div>
               </div>
-              <span className="zc-rooms-join">Join Now</span>
+              <span className="zc-rooms-join">{c.c7_pill}</span>
             </div>
           </>
         ),
       },
       {
-        id: "brighthire",
-        href: "https://www.zoom.com/en/products/brighthire/",
-        title: "BrightHire",
+        id: "fayda-kyc",
+        href: "/services/member-client-management",
+        title: c.c8_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <circle cx="12" cy="8" r="4" />
@@ -314,23 +304,23 @@ export function ZoomCarousel() {
           <div className="zc-bh-bg" aria-hidden>
             <div className="zc-bh-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/zoom-carousel/brighthire.jpg" alt="BrightHire Interview" loading="lazy" decoding="async" />
+              <img src="/zoom-carousel/brighthire.jpg" alt={c.c8_title} loading="lazy" decoding="async" />
             </div>
             <div className="zc-bh-sheet">
-              <div className="zc-bh-q">&ldquo;...in your next opportunity?&rdquo;</div>
+              <div className="zc-bh-q">{c.c8_quote}</div>
               <div className="zc-bh-notes">
-                <strong style={{ color: "#0B5CFF" }}>AI Interview Summary · 00:35</strong>
+                <strong style={{ color: "#0B5CFF" }}>{c.c8_noteTitle}</strong>
                 <br />
-                Strengths: coaching, peer reviews, executive alignment.
+                {c.c8_noteBody}
               </div>
             </div>
           </div>
         ),
       },
       {
-        id: "virtual-agent",
-        href: "https://www.zoom.com/en/products/virtual-agent/",
-        title: "Virtual Agent",
+        id: "member-assistant",
+        href: "/services/digital-channels",
+        title: c.c9_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M12 2a9 9 0 0 0-9 9c0 4.17 2.84 7.67 6.69 8.69L12 22l2.31-2.31C18.16 18.67 21 15.17 21 11a9 9 0 0 0-9-9zm-3 10.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
@@ -339,22 +329,22 @@ export function ZoomCarousel() {
         body: (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/zoom-carousel/virtual-agent.jpg" alt="Virtual Agent" className="zc-photo" loading="lazy" decoding="async" />
+            <img src="/zoom-carousel/virtual-agent.jpg" alt={c.c9_title} className="zc-photo" loading="lazy" decoding="async" />
             <div className="zc-va-pill" aria-hidden>
               <span className="zc-va-dot">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 3a8 8 0 0 0-8 8c0 3.7 2.5 6.8 5.9 7.7L12 21l2.1-2.3C17.5 17.8 20 14.7 20 11a8 8 0 0 0-8-8z" />
                 </svg>
               </span>
-              <span>How can I assist you?</span>
+              <span>{c.c9_prompt}</span>
             </div>
           </>
         ),
       },
       {
-        id: "contact-center",
-        href: "https://www.zoom.com/en/products/contact-center/",
-        title: "Contact Center",
+        id: "branch-support",
+        href: "/services/branch-region-staff-management",
+        title: c.c10_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
@@ -364,11 +354,11 @@ export function ZoomCarousel() {
         body: (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/zoom-carousel/contact-center.jpg" alt="Contact Center" className="zc-photo" loading="lazy" decoding="async" />
+            <img src="/zoom-carousel/contact-center.jpg" alt={c.c10_title} className="zc-photo" loading="lazy" decoding="async" />
             <div className="zc-cc-pill" aria-hidden>
               <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
                 <span className="zc-cc-pulse" />
-                <span>Omnichannel CX · 99% CSAT</span>
+                <span>{c.c10_badge}</span>
               </div>
               <div className="zc-wave" style={{ height: 12 }}>
                 <i style={{ height: 12 }} />
@@ -380,9 +370,9 @@ export function ZoomCarousel() {
         ),
       },
       {
-        id: "workvivo",
-        href: "https://www.zoom.com/en/products/workvivo/",
-        title: "workvivo",
+        id: "member-portal",
+        href: "/services/savings-management",
+        title: c.c11_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
             <path d="M6 7v10M12 5v14M18 9v6" />
@@ -391,10 +381,10 @@ export function ZoomCarousel() {
         body: (
           <div className="zc-hub-bg" aria-hidden>
             <div className="zc-hub-web">
-              <div className="zc-hub-search">Search people, spaces...</div>
+              <div className="zc-hub-search">{c.c11_search}</div>
               <div className="zc-hub-banners">
-                <div className="zc-hub-banner">Town Hall</div>
-                <div className="zc-hub-banner alt">Spaces</div>
+                <div className="zc-hub-banner">{c.c11_b1}</div>
+                <div className="zc-hub-banner alt">{c.c11_b2}</div>
               </div>
               <div className="zc-hub-grid">
                 <div className="zc-hub-mini">
@@ -410,18 +400,18 @@ export function ZoomCarousel() {
 
             <div className="zc-hub-phone">
               <div className="zc-phone-bar">
-                <span className="on">Feed</span>
-                <span>Spotlight</span>
+                <span className="on">{c.c11_t1}</span>
+                <span>{c.c11_t2}</span>
               </div>
               <div className="zc-phone-body">
-                <div className="zc-phone-pill">Company All-Hands Live</div>
+                <div className="zc-phone-pill">{c.c11_pill}</div>
                 <div className="zc-phone-card">
-                  <strong>Product Milestone!</strong>
-                  <div style={{ color: "#15803D", marginTop: 3, fontWeight: 600 }}>👏 148 Kudos</div>
+                  <strong>{c.c11_card1T}</strong>
+                  <div style={{ color: "#15803D", marginTop: 3, fontWeight: 600 }}>{c.c11_card1S}</div>
                 </div>
                 <div className="zc-phone-card">
-                  <strong>Global Team Updates</strong>
-                  <div style={{ color: "#64748B", marginTop: 2 }}>24 new posts</div>
+                  <strong>{c.c11_card2T}</strong>
+                  <div style={{ color: "#64748B", marginTop: 2 }}>{c.c11_card2S}</div>
                 </div>
               </div>
             </div>
@@ -429,9 +419,9 @@ export function ZoomCarousel() {
         ),
       },
       {
-        id: "meetings",
-        href: "https://www.zoom.com/en/products/virtual-meetings/",
-        title: "Meetings",
+        id: "loan-committee",
+        href: "/services/approval-workflow-delegation",
+        title: c.c12_title,
         icon: (
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z" />
@@ -439,41 +429,41 @@ export function ZoomCarousel() {
         ),
         body: (
           <div className="zc-meet-bg" aria-hidden>
-            <span className="zc-emoji e1">😊</span>
+            <span className="zc-emoji e1">✅</span>
             <span className="zc-emoji e2">👏</span>
-            <span className="zc-emoji e3">😊</span>
-            <span className="zc-emoji e4">✨</span>
+            <span className="zc-emoji e3">✨</span>
+            <span className="zc-emoji e4">📊</span>
 
             <div className="zc-meet-stage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/maty.png" alt="Sydney Ren" loading="lazy" />
-              <span className="zc-meet-name">Sydney Ren</span>
+              <img src="/maty.png" alt={t.team.names.matyas} loading="lazy" />
+              <span className="zc-meet-name">{t.team.names.matyas}</span>
             </div>
 
             <div className="zc-meet-row">
               <div className="zc-meet-tile">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/abenezer.png" alt="Adam Ayers" loading="lazy" />
-                <span className="zc-meet-name">Adam Ayers</span>
+                <img src="/abenezer.png" alt={t.team.names.abenezer} loading="lazy" />
+                <span className="zc-meet-name">{t.team.names.abenezer}</span>
               </div>
               <div className="zc-meet-tile">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/mule.jpeg" alt="Jane Harper" loading="lazy" />
-                <span className="zc-meet-name">Jane Harper</span>
+                <img src="/mule.jpeg" alt={t.team.names.mulisa} loading="lazy" />
+                <span className="zc-meet-name">{t.team.names.mulisa}</span>
               </div>
             </div>
 
             <div className="zc-meet-bar">
-              <span>🎙 Audio</span>
-              <span>📹 Video</span>
-              <span>👥 Participants</span>
-              <span>💬 Chat</span>
+              <span>✓ {c.c12_bar1}</span>
+              <span>📹 {c.c12_bar2}</span>
+              <span>👥 {c.c12_bar3}</span>
+              <span>🛡 {c.c12_bar4}</span>
             </div>
           </div>
         ),
       },
     ],
-    []
+    [c, t.team.names]
   );
 
   useEffect(() => {
@@ -565,20 +555,10 @@ export function ZoomCarousel() {
         </h2>
         <p className="zc-hero-sub">{z.subhead}</p>
         <div className="zc-hero-actions">
-          <a
-            href="https://www.zoom.com/en/products/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="zc-btn-primary"
-          >
+          <a href="#modules" className="zc-btn-primary">
             {z.exploreCta}
           </a>
-          <a
-            href="https://zoom.us/pricing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="zc-btn-secondary"
-          >
+          <a href="#contact" className="zc-btn-secondary">
             {z.planCta}
           </a>
         </div>
@@ -605,11 +585,9 @@ export function ZoomCarousel() {
             {list.map((card, i) => {
               const duplicate = i >= cards.length;
               return (
-                <a
+                <Link
                   key={`${card.id}-${i}`}
                   href={card.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="zc-card"
                   aria-hidden={duplicate}
                   tabIndex={duplicate ? -1 : undefined}
@@ -628,7 +606,7 @@ export function ZoomCarousel() {
                     </span>
                   </div>
                   {card.body}
-                </a>
+                </Link>
               );
             })}
           </div>
